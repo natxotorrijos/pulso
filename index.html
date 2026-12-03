@@ -206,13 +206,15 @@ const INFO_HTML=`<details class="card info"><summary><h2 style="display:inline">
 <li><b>Cuánto tiempo:</b> como máximo hasta el final del curso 2026-27. Después se borra todo.</li>
 <li><b>Tus derechos:</b> participar es voluntario y no tiene ninguna consecuencia. Puedes retirar el consentimiento cuando quieras en Ajustes y borrar también lo que ya hayas enviado.</li>
 <li><b>Aviso:</b> la app se ha puesto en marcha antes del dictamen del delegado de protección de datos del centro.</li>
-<li><b>Responsable y contacto:</b> Colegio Calasancio (Zaragoza). Para cualquier duda, Natxo, coordinador.</li></ul></details>`;
+<li><b>Responsable y contacto:</b> Ignacio Torrijos Soria (Natxo), coordinador · Colegio Calasancio (Zaragoza).</li></ul></details>`;
+let KCUR=null;
+async function curK(){if(KCUR)return KCUR;for(let i=0;i<30&&!window.PFB;i++)await new Promise(r=>setTimeout(r,100));try{if(window.PFB&&PFB.getK){const k=await PFB.getK();if(k){KCUR=k;return k}}}catch(e){console.warn(e)}return CODEH}
 function rndHex(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function sid(t,k){return (await sha256(S.sec+"|"+t+"|"+k)).slice(0,40)}
-async function compartir(r,wk,mic){if(!S||!S.share||!window.PFB)return;try{const fac=(r.fac||[]).filter(f=>f!==FAC_PRIV);
- await PFB.put("respuestas",await sid("r",r.f),{sem:wk,g:S.grupo,emo:r.emo,int:r.int||0,des:r.des||"",car:r.car||"",fac:fac,k:CODEH});
- await PFB.put("participacion",await sid("p",wk),{sem:wk,g:S.grupo,k:CODEH});
- if(mic)await PFB.put("pregunta",await sid("m",wk),{sem:wk,g:S.grupo,q:mic.q,a:mic.a,k:CODEH})}catch(e){console.warn(e);toast("No se ha podido enviar ahora. Tu registro sí está guardado en el móvil.")}}
+async function compartir(r,wk,mic){if(!S||!S.share||!window.PFB)return;try{const K=await curK();const fac=(r.fac||[]).filter(f=>f!==FAC_PRIV);
+ await PFB.put("respuestas",await sid("r",r.f),{sem:wk,g:S.grupo,emo:r.emo,int:r.int||0,des:r.des||"",car:r.car||"",fac:fac,k:K});
+ await PFB.put("participacion",await sid("p",wk),{sem:wk,g:S.grupo,k:K});
+ if(mic)await PFB.put("pregunta",await sid("m",wk),{sem:wk,g:S.grupo,q:mic.q,a:mic.a,k:K})}catch(e){console.warn(e);toast("No se ha podido enviar ahora. Tu registro sí está guardado en el móvil.")}}
 async function borrarRemoto(){if(!window.PFB||!S.sec)return true;try{const wks=new Set();for(const r of S.regs){await PFB.del("respuestas",await sid("r",r.f));wks.add(wkKey(pdate(r.f)))}Object.keys(S.micro||{}).forEach(w=>wks.add(w));for(const w of wks){await PFB.del("participacion",await sid("p",w));await PFB.del("pregunta",await sid("m",w))}return true}catch(e){console.warn(e);return false}}
 function viewConsent(){$("#nav").classList.add("hide");setHello(true);
  $("#view").innerHTML=`<div class="card"><h2>Antes de seguir: tu consentimiento</h2><p class="note">Pulso empieza a compartir respuestas anónimas con el Consejo Local de Titularidad. Para seguir usándola tienes que aceptarlo.</p>${CONSENT_HTML}<button class="main" id="cok" disabled>Aceptar y seguir</button><button class="sec" style="width:100%;margin-top:8px" id="cno">No acepto: borrar mi cuenta de este móvil</button></div>${INFO_HTML}`;
@@ -253,7 +255,7 @@ function viewAlta(login){
  const chk=()=>{const u=$("#u").value.trim();$("#crear").disabled=!(alta.codeOk&&/^\S{3,24}$/.test(u)&&document.querySelector("input[name=g]:checked")&&$("#ok").checked&&$("#ok2").checked&&$("#okS").checked&&[0,1,2].every(i=>$("#a"+i).value.trim()&&true)&&new Set([0,1,2].map(i=>$("#q"+i).value)).size===3)};
  $("#otro").onclick=()=>{alta.user=genUser();$("#u").value=alta.user;chk()};
  $("#yatengo").onclick=()=>viewAlta(true);
- v.oninput=async e=>{if(e.target.id==="cc"){alta.code=e.target.value;const ok=(await sha256(alta.code.trim().toUpperCase()))===CODEH;alta.codeOk=ok;$("#ccn").textContent=ok?"Código correcto.":"Todavía no coincide con el código del centro.";$("#ccn").style.color=ok?"var(--accd)":"";chk();return}alta.user=$("#u").value.trim();const g=document.querySelector("input[name=g]:checked");alta.g=g?g.value:null;[0,1,2].forEach(i=>{alta.a[i]=$("#a"+i).value;alta.q[i]=+$("#q"+i).value});chk()};v.onchange=chk;
+ v.oninput=async e=>{if(e.target.id==="cc"){alta.code=e.target.value;const ok=(await sha256(alta.code.trim().toUpperCase()))===(await curK());alta.codeOk=ok;$("#ccn").textContent=ok?"Código correcto.":"Todavía no coincide con el código del centro.";$("#ccn").style.color=ok?"var(--accd)":"";chk();return}alta.user=$("#u").value.trim();const g=document.querySelector("input[name=g]:checked");alta.g=g?g.value:null;[0,1,2].forEach(i=>{alta.a[i]=$("#a"+i).value;alta.q[i]=+$("#q"+i).value});chk()};v.onchange=chk;
  $("#crear").onclick=async()=>{const hs=await Promise.all([0,1,2].map(i=>hash(norm($("#a"+i).value))));
   S={user:$("#u").value.trim(),grupo:alta.g,hash:hs,q:alta.q.slice(),consent:{v:1,f:iso(new Date())},share:true,sec:rndHex(32),prefs:{rem:true,hora:"08:30",msg:"cada",des:true,car:true,fac:true,mic:true,mom:"auto"},regs:[]};save();viewApp();toast("Cuenta creada. Guarda tu usuario: <b style='display:inline;font-size:14px;opacity:1'>"+S.user+"</b>")}}
 
@@ -454,12 +456,13 @@ if (FB_CONFIG) {
   const V = "10.14.1", B = "https://www.gstatic.com/firebasejs/" + V + "/";
   const { initializeApp } = await import(B + "firebase-app.js");
   const { getAuth, signInAnonymously } = await import(B + "firebase-auth.js");
-  const { getFirestore, doc, setDoc, deleteDoc } = await import(B + "firebase-firestore.js");
+  const { getFirestore, doc, setDoc, deleteDoc, getDoc } = await import(B + "firebase-firestore.js");
   const app = initializeApp(FB_CONFIG), auth = getAuth(app), db = getFirestore(app);
   const ready = signInAnonymously(auth).catch(e => console.warn("Auth", e));
   window.PFB = {
     async put(c, id, d) { await ready; return setDoc(doc(db, c, id), d); },
-    async del(c, id) { await ready; return deleteDoc(doc(db, c, id)); }
+    async del(c, id) { await ready; return deleteDoc(doc(db, c, id)); },
+    async getK() { await ready; const d = await getDoc(doc(db, "config", "centro")); return d.exists() ? d.data().k : null; }
   };
 }
 </script>
