@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23826B"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pulso"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22Pulso%20%C2%B7%20bienestar%20emocional%22,%22short_name%22:%22Pulso%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23EEF4F1%22,%22theme_color%22:%22%2323826B%22,%22lang%22:%22es%22,%22icons%22:%5B%7B%22src%22:%22data:image/svg%2Bxml,%253Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'44'%20fill%3D'%252323826B'/%253E%253Cpath%20d%3D'M20%2098h34l20-48%2032%2096%2020-48h46'%20fill%3D'none'%20stroke%3D'%2523fff'%20stroke-width%3D'14'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'/%253E%253C/svg%253E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg%2Bxml%22,%22purpose%22:%22any%22%7D%5D%7D">
-<title>Pulso · panel del Consejo Local de Titularidad rev.4 · piloto</title>
+<title>Pulso · panel del Consejo Local de Titularidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -141,7 +141,7 @@ nav button.on .i{background:var(--acc2)}
   <div class="toast" id="toast"></div>
   <header id="hero"><div class="tint" id="tint"></div>
     <svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 26h110l14-18 22 36 18-30 12 12h224"/></svg>
-    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Panel del CLT · Colegio Calasancio</p></div><span class="pill">borrador</span></div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Panel del CLT · Colegio Calasancio</p></div></div>
     <div class="hello" id="hello"></div></header>
   <main id="view"></main>
   <nav id="nav" class="hide">
@@ -310,7 +310,7 @@ function vPanel(){const d=DATA,m0=monday(new Date());
  const mes=A.filter(x=>x.sem>=K[6]),n=mes.length;
  const part=k=>d.participacion.filter(x=>x.g===G&&x.sem===k).length,pc=part(K[9]),pp=part(K[8]);
  const last=[...wk].reverse().find(v=>v!=null);
- let h=`<div class="card"><h2>Panel del Consejo Local de Titularidad</h2><p class="note">Datos reales del piloto. Solo semanas, nunca días; porcentajes redondeados de 5 en 5 (pueden no sumar 100); ningún dato con menos de 5 respuestas; una sola variable por gráfica. Calendario escolar de ejemplo hasta que se cargue el real.</p>
+ let h=`<div class="card"><h2>Panel del Consejo Local de Titularidad</h2><p class="note">Datos reales. Solo semanas, nunca días; porcentajes redondeados de 5 en 5 (pueden no sumar 100); ningún dato con menos de 5 respuestas; una sola variable por gráfica. Calendario escolar de ejemplo hasta que se cargue el real.</p>
  <div class="seg" id="gsel"><button type="button" data-v="profesorado" class="${G==="profesorado"?"on":""}">Profesorado</button><button type="button" data-v="pas" class="${G==="pas"?"on":""}">PAS</button></div></div>
  <div class="stats"><div class="stat"><b>${pc>=5?pc:"&lt;5"}</b><span>participan esta semana</span></div><div class="stat"><b>${pp>=5?pp:"&lt;5"}</b><span>la semana pasada</span></div><div class="stat"><b>${last!=null?fmt(last):"–"}</b><span>último clima (de 5)</span></div></div>
  <div class="card"><h2>Clima semana a semana</h2>${wk.some(v=>v!=null)?lineSVG(wk,labs,ev):`<p class="note">Todavía no hay ninguna semana con 5 o más respuestas.</p>`}</div>`;

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23826B"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pulso"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22Pulso%20%C2%B7%20bienestar%20emocional%22,%22short_name%22:%22Pulso%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23EEF4F1%22,%22theme_color%22:%22%2323826B%22,%22lang%22:%22es%22,%22icons%22:%5B%7B%22src%22:%22data:image/svg%2Bxml,%253Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'44'%20fill%3D'%252323826B'/%253E%253Cpath%20d%3D'M20%2098h34l20-48%2032%2096%2020-48h46'%20fill%3D'none'%20stroke%3D'%2523fff'%20stroke-width%3D'14'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'/%253E%253C/svg%253E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg%2Bxml%22,%22purpose%22:%22any%22%7D%5D%7D">
-<title>Pulso · borrador de la app de bienestar (profesorado y PAS) rev.11 · piloto</title>
+<title>Pulso · bienestar emocional del profesorado y el PAS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -105,6 +105,7 @@ nav button.on .i{background:var(--acc2)}
 .dl b{margin-left:auto}
 #view.noanim .card,#view.noanim .opt.sel{animation:none}
 .consent{background:#F4F8F6;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
+details.info summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}details.info summary::-webkit-details-marker{display:none}details.info summary::after{content:"+";font:700 22px var(--fh);color:var(--accd)}details.info[open] summary::after{content:"–"}
 .consent ul{padding-left:18px;margin:6px 0 0}.consent li{margin:5px 0}
 .seg{display:flex;gap:8px;margin-top:12px}
 .seg button{flex:1;min-height:44px;border-radius:14px;border:2px solid var(--line);background:#F8FBFA;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
@@ -143,7 +144,7 @@ nav button.on .i{background:var(--acc2)}
   <div class="toast" id="toast"></div>
   <header id="hero"><div class="tint" id="tint"></div>
     <svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 26h110l14-18 22 36 18-30 12 12h224"/></svg>
-    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Bienestar emocional · Colegio Calasancio</p></div><span class="pill">borrador</span></div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Bienestar emocional · Colegio Calasancio</p></div></div>
     <div class="hello" id="hello"></div></header>
   <main id="view"></main>
   <nav id="nav" class="hide">
@@ -196,15 +197,16 @@ const DESC=["Dormir mal pasa factura. Hoy, algo más de luz natural y una cena l
 const pick=(a,S0)=>{const x=a.filter(t=>t!==(S0&&S0.last));return x[Math.floor(Math.random()*x.length)]};
 /* ---------- ALTA ---------- */
 const CODEH="1687e7cde01d529fd83a695a751dc6c27853ed2f541d5b62abbfb3d7a07a03ee";
-const CONSENT_HTML=`<div class="consent"><p style="margin:0"><b>Lo que registras sobre tu estado emocional puede considerarse un dato de salud</b>, que la normativa de protección de datos (RGPD) protege de forma especial. Por eso necesitamos tu consentimiento expreso antes de empezar.</p><ul>
+const CONSENT_HTML=`<div class="consent"><p style="margin:0"><b>Cómo te sientes puede considerarse un dato de salud.</b> La ley de protección de datos (RGPD) protege de forma especial la información sobre el estado emocional de una persona, aunque no haya ningún diagnóstico. Por eso necesitamos tu consentimiento expreso.</p><p style="margin:8px 0 0">Tus respuestas se envían sin tu usuario ni nada que te identifique, y solo sirven para el resumen de clima que ve el Consejo Local de Titularidad. Tienes todos los detalles al final de la página.</p></div>
+<label><input type="checkbox" id="okS"> <span><b>Doy mi consentimiento expreso</b> para que mis respuestas, que pueden considerarse datos de salud, se usen de forma anónima para el resumen de clima.</span></label>`;
+const INFO_HTML=`<details class="card info"><summary><h2 style="display:inline">Más información sobre tus datos</h2></summary><ul class="note" style="padding-left:18px;margin:10px 0 0">
 <li><b>Qué se envía:</b> cada respuesta suelta (semana, colectivo, emoción, intensidad, descanso, carga y lo que ha influido), sin tu usuario, sin el día exacto y sin nada que una tus respuestas entre sí. «Vida personal», tus observaciones y tu historial no salen nunca de tu móvil.</li>
-<li><b>Para qué:</b> solo para calcular el resumen de clima del profesorado y del PAS, que ve únicamente el Consejo Local de Titularidad y solo con 5 o más respuestas.</li>
-<li><b>Dónde:</b> en Google Firebase, con los datos en la Unión Europea.</li>
-<li><b>Cuánto tiempo:</b> hasta el final del piloto. Después se borra todo.</li>
+<li><b>Para qué:</b> solo para calcular el resumen de clima del profesorado y del PAS, que ve únicamente el Consejo Local de Titularidad y solo con 5 o más respuestas. Nunca se usa en evaluaciones, horarios ni decisiones de personal.</li>
+<li><b>Dónde:</b> en Google Firebase, con los datos guardados en Madrid (Unión Europea).</li>
+<li><b>Cuánto tiempo:</b> como máximo hasta el final del curso 2026-27. Después se borra todo.</li>
 <li><b>Tus derechos:</b> participar es voluntario y no tiene ninguna consecuencia. Puedes retirar el consentimiento cuando quieras en Ajustes y borrar también lo que ya hayas enviado.</li>
-<li><b>Aviso:</b> este piloto se hace antes del dictamen del delegado de protección de datos del centro.</li>
-<li><b>Responsable y contacto:</b> Colegio Calasancio (Zaragoza). Para cualquier duda, Natxo, coordinador.</li></ul></div>
-<label><input type="checkbox" id="okS"> <span><b>Doy mi consentimiento expreso</b> para que mis respuestas, que pueden considerarse datos de salud, se traten de forma anónima para el resumen de clima del piloto, en las condiciones descritas.</span></label>`;
+<li><b>Aviso:</b> la app se ha puesto en marcha antes del dictamen del delegado de protección de datos del centro.</li>
+<li><b>Responsable y contacto:</b> Colegio Calasancio (Zaragoza). Para cualquier duda, Natxo, coordinador.</li></ul></details>`;
 function rndHex(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function sid(t,k){return (await sha256(S.sec+"|"+t+"|"+k)).slice(0,40)}
 async function compartir(r,wk,mic){if(!S||!S.share||!window.PFB)return;try{const fac=(r.fac||[]).filter(f=>f!==FAC_PRIV);
@@ -213,7 +215,7 @@ async function compartir(r,wk,mic){if(!S||!S.share||!window.PFB)return;try{const
  if(mic)await PFB.put("pregunta",await sid("m",wk),{sem:wk,g:S.grupo,q:mic.q,a:mic.a,k:CODEH})}catch(e){console.warn(e);toast("No se ha podido enviar ahora. Tu registro sí está guardado en el móvil.")}}
 async function borrarRemoto(){if(!window.PFB||!S.sec)return true;try{const wks=new Set();for(const r of S.regs){await PFB.del("respuestas",await sid("r",r.f));wks.add(wkKey(pdate(r.f)))}Object.keys(S.micro||{}).forEach(w=>wks.add(w));for(const w of wks){await PFB.del("participacion",await sid("p",w));await PFB.del("pregunta",await sid("m",w))}return true}catch(e){console.warn(e);return false}}
 function viewConsent(){$("#nav").classList.add("hide");setHello(true);
- $("#view").innerHTML=`<div class="card"><h2>Antes de seguir: tu consentimiento</h2><p class="note">Pulso pasa a la fase de piloto y empieza a compartir respuestas anónimas con el Consejo Local de Titularidad. Para seguir usándola tienes que aceptarlo.</p>${CONSENT_HTML}<button class="main" id="cok" disabled>Aceptar y seguir</button><button class="sec" style="width:100%;margin-top:8px" id="cno">No acepto: borrar mi cuenta de este móvil</button></div>`;
+ $("#view").innerHTML=`<div class="card"><h2>Antes de seguir: tu consentimiento</h2><p class="note">Pulso empieza a compartir respuestas anónimas con el Consejo Local de Titularidad. Para seguir usándola tienes que aceptarlo.</p>${CONSENT_HTML}<button class="main" id="cok" disabled>Aceptar y seguir</button><button class="sec" style="width:100%;margin-top:8px" id="cno">No acepto: borrar mi cuenta de este móvil</button></div>${INFO_HTML}`;
  $("#okS").onchange=()=>{$("#cok").disabled=!$("#okS").checked};
  $("#cok").onclick=()=>{S.consent={v:1,f:iso(new Date())};S.share=true;S.sec=S.sec||rndHex(32);save();viewApp()};
  $("#cno").onclick=()=>{if($("#cno").dataset.c){store.del("pulso");S=null;alta={user:genUser(),q:[0,1,2],a:["","",""],g:null,code:"",codeOk:false};viewAlta(false)}else{$("#cno").dataset.c=1;$("#cno").textContent="Pulsa otra vez para confirmar"}}}
@@ -222,14 +224,14 @@ async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEn
 function viewAlta(login){
  $("#nav").classList.add("hide");setHello(false);
  const v=$("#view");
- if(login){v.innerHTML=`<div class="card"><h2>Entrar</h2><label>Tu usuario<input id="lu" type="text" autocomplete="off"></label><div id="lq"></div><button class="main" id="lgo">Entrar</button><button class="sec" style="margin-top:8px" id="lback">Volver</button><p class="note">Sin correo ni cuenta de Google. Si pierdes usuario y respuestas, la cuenta no se puede recuperar. Tu historial solo está en el móvil donde creaste la cuenta. Este piloto solo guarda datos en este navegador.</p></div>`;
+ if(login){v.innerHTML=`<div class="card"><h2>Entrar</h2><label>Tu usuario<input id="lu" type="text" autocomplete="off"></label><div id="lq"></div><button class="main" id="lgo">Entrar</button><button class="sec" style="margin-top:8px" id="lback">Volver</button><p class="note">Sin correo ni cuenta de Google. Si pierdes usuario y respuestas, la cuenta no se puede recuperar. Tu historial solo está en el móvil donde creaste la cuenta. Pulso solo guarda datos en este navegador.</p></div>`;
   $("#lback").onclick=()=>viewAlta(false);
   $("#lgo").onclick=async()=>{const prev=store.get("pulso");if(!prev||prev.user!==$("#lu").value.trim()){toast("Usuario no encontrado en este dispositivo (demo)");return}
    const hs=await Promise.all([0,1,2].map(i=>hash(norm($("#la"+i).value))));if(hs.join()!==prev.hash.join()){toast("Las respuestas no coinciden");return}S=prev;save();viewApp()};
   const sv=store.get("pulso");$("#lq").innerHTML=(sv?sv.q:[0,1,2]).map((q,i)=>`<label>${PREG[q]}<input id="la${i}" type="password" autocomplete="off"></label>`).join("");return}
  v.innerHTML=`<div class="card"><h2>Cuidarte también cuenta</h2>
  <p class="note">Una app voluntaria y anónima: registras cómo estás y ves tu propia evolución. Solo el Consejo Local de Titularidad ve un resumen del clima del profesorado y otro del PAS, y solo con 5 o más respuestas. Nadie ve datos de personas.</p>
- <div class="chips"><span class="chip">${ICO.check}Voluntaria</span><span class="chip">${ICO.check}Anónima</span><span class="chip">${ICO.check}Solo tú ves tu historial</span></div><p class="note" style="margin-top:10px"><b>Piloto:</b> tus respuestas se envían sueltas y sin tu usuario para el resumen del CLT.</p></div>
+ <div class="chips"><span class="chip">${ICO.check}Voluntaria</span><span class="chip">${ICO.check}Anónima</span><span class="chip">${ICO.check}Solo tú ves tu historial</span></div></div>
  <div class="card"><h2><span class="num">1</span>Código de centro</h2><label>Escribe el código que te ha dado el centro<input id="cc" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" value="${esc(alta.code)}"></label><p class="note" id="ccn">${alta.codeOk?"Código correcto.":"Lo reparte el coordinador en el claustro y en la reunión del PAS. Sirve para que solo pueda registrarse el personal del centro; no te identifica: es el mismo para todo el mundo."}</p></div>
  <div class="card"><h2><span class="num">2</span>Tu usuario</h2><label>Elige el usuario que quieras<input id="u" type="text" autocomplete="off" maxlength="24" value="${alta.user}"></label>
  <button class="sec" id="otro">Proponerme otro</button>
@@ -244,10 +246,10 @@ function viewAlta(login){
  <div class="card"><h2><span class="num">5</span>Condiciones de uso</h2>
  <label><input type="checkbox" id="ok"> Entiendo que el uso es voluntario, que puedo dejarlo y borrar mis datos cuando quiera, y que ningún dato se usa en evaluaciones ni decisiones de personal.</label>
  <label><input type="checkbox" id="ok2"> Entiendo que, si pierdo el usuario y mis respuestas, no se puede recuperar la cuenta.</label></div>
- <div class="card"><h2><span class="num">6</span>Consentimiento para el piloto</h2>${CONSENT_HTML}</div>
+ <div class="card"><h2><span class="num">6</span>Consentimiento</h2>${CONSENT_HTML}</div>
  <button class="main" id="crear" disabled>Crear mi cuenta</button>
  <button class="sec" style="width:100%;margin-top:8px" id="yatengo">Ya tengo cuenta</button>
- <p class="note" style="text-align:center">Tu historial se guarda solo en este móvil.</p>`;
+ <p class="note" style="text-align:center">Tu historial se guarda solo en este móvil.</p>${INFO_HTML}`;
  const chk=()=>{const u=$("#u").value.trim();$("#crear").disabled=!(alta.codeOk&&/^\S{3,24}$/.test(u)&&document.querySelector("input[name=g]:checked")&&$("#ok").checked&&$("#ok2").checked&&$("#okS").checked&&[0,1,2].every(i=>$("#a"+i).value.trim()&&true)&&new Set([0,1,2].map(i=>$("#q"+i).value)).size===3)};
  $("#otro").onclick=()=>{alta.user=genUser();$("#u").value=alta.user;chk()};
  $("#yatengo").onclick=()=>viewAlta(true);
@@ -417,11 +419,12 @@ function vAju(){
  <div class="card"><h2>Avisos en el móvil</h2>
  <p class="note" id="nst"></p>
  <button class="sec" id="nact">Activar avisos</button> <button class="sec" id="test">Probar un aviso</button>
- <p class="note">El texto del aviso es neutro («¿Cómo va el día?») para que no revele nada en la pantalla de bloqueo. En el piloto aún no hay avisos programados: si quieres un recordatorio, pon una alarma en el móvil los lunes, miércoles y viernes.</p></div>
+ <p class="note">El texto del aviso es neutro («¿Cómo va el día?») para que no revele nada en la pantalla de bloqueo. Todavía no hay avisos programados: si quieres un recordatorio, pon una alarma en el móvil los lunes, miércoles y viernes.</p></div>
  <div class="card"><h2>Instalar en el móvil</h2>
  <p class="note"><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».<br><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio». Es necesario para recibir avisos en iPhone.</p>
  <button class="sec hide" id="inst">Instalar ahora</button></div>
  <div class="card"><h2>Tu consentimiento</h2><p class="note" id="cst">${S.share?`Diste tu consentimiento el ${S.consent.f}. Tus respuestas se comparten de forma anónima para el resumen del CLT.`:`Retiraste tu consentimiento. Tu historial sigue en tu móvil, pero ya no se envía nada.`}</p>${S.share?`<button class="sec danger" id="ret">Retirar el consentimiento y borrar lo enviado</button>`:`<button class="sec" id="rea">Volver a compartir</button>`}</div>
+ ${INFO_HTML}
  <div class="card"><h2>Mis datos</h2><button class="sec" id="exp">Copiar mis datos (JSON)</button> <button class="sec danger" id="del">Borrar todo y salir</button></div>`;
  const up=()=>{p.rem=$("#rem").checked;p.hora=$("#hora").value;p.msg=$("#msg").value;p.des=$("#des").checked;p.car=$("#car").checked;p.fac=$("#fac").checked;p.mic=$("#mic").checked;save()};
  $("#view").oninput=up;$("#view").onchange=up;
