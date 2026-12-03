@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23826B"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pulso"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2323826B'/%3E%3Cpath d='M20 98h34l20-48 32 96 20-48h46' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22Pulso%20%C2%B7%20bienestar%20emocional%22,%22short_name%22:%22Pulso%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23EEF4F1%22,%22theme_color%22:%22%2323826B%22,%22lang%22:%22es%22,%22icons%22:%5B%7B%22src%22:%22data:image/svg%2Bxml,%253Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'44'%20fill%3D'%252323826B'/%253E%253Cpath%20d%3D'M20%2098h34l20-48%2032%2096%2020-48h46'%20fill%3D'none'%20stroke%3D'%2523fff'%20stroke-width%3D'14'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'/%253E%253C/svg%253E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg%2Bxml%22,%22purpose%22:%22any%22%7D%5D%7D">
-<title>Pulso · borrador de la app de bienestar (profesorado y PAS) rev.10</title>
+<title>Pulso · borrador de la app de bienestar (profesorado y PAS) rev.11 · piloto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -104,6 +104,8 @@ nav button.on .i{background:var(--acc2)}
 .dl i{width:10px;height:10px;border-radius:50%;flex:none}
 .dl b{margin-left:auto}
 #view.noanim .card,#view.noanim .opt.sel{animation:none}
+.consent{background:#F4F8F6;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
+.consent ul{padding-left:18px;margin:6px 0 0}.consent li{margin:5px 0}
 .seg{display:flex;gap:8px;margin-top:12px}
 .seg button{flex:1;min-height:44px;border-radius:14px;border:2px solid var(--line);background:#F8FBFA;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
 .seg button.on{border-color:var(--c,var(--acc));background:var(--b,var(--acc2))}
@@ -194,19 +196,40 @@ const DESC=["Dormir mal pasa factura. Hoy, algo más de luz natural y una cena l
 const pick=(a,S0)=>{const x=a.filter(t=>t!==(S0&&S0.last));return x[Math.floor(Math.random()*x.length)]};
 /* ---------- ALTA ---------- */
 const CODEH="1687e7cde01d529fd83a695a751dc6c27853ed2f541d5b62abbfb3d7a07a03ee";
+const CONSENT_HTML=`<div class="consent"><p style="margin:0"><b>Lo que registras sobre tu estado emocional puede considerarse un dato de salud</b>, que la normativa de protección de datos (RGPD) protege de forma especial. Por eso necesitamos tu consentimiento expreso antes de empezar.</p><ul>
+<li><b>Qué se envía:</b> cada respuesta suelta (semana, colectivo, emoción, intensidad, descanso, carga y lo que ha influido), sin tu usuario, sin el día exacto y sin nada que una tus respuestas entre sí. «Vida personal», tus observaciones y tu historial no salen nunca de tu móvil.</li>
+<li><b>Para qué:</b> solo para calcular el resumen de clima del profesorado y del PAS, que ve únicamente el Consejo Local de Titularidad y solo con 5 o más respuestas.</li>
+<li><b>Dónde:</b> en Google Firebase, con los datos en la Unión Europea.</li>
+<li><b>Cuánto tiempo:</b> hasta el final del piloto. Después se borra todo.</li>
+<li><b>Tus derechos:</b> participar es voluntario y no tiene ninguna consecuencia. Puedes retirar el consentimiento cuando quieras en Ajustes y borrar también lo que ya hayas enviado.</li>
+<li><b>Aviso:</b> este piloto se hace antes del dictamen del delegado de protección de datos del centro.</li>
+<li><b>Responsable y contacto:</b> Colegio Calasancio (Zaragoza). Para cualquier duda, Natxo, coordinador.</li></ul></div>
+<label><input type="checkbox" id="okS"> <span><b>Doy mi consentimiento expreso</b> para que mis respuestas, que pueden considerarse datos de salud, se traten de forma anónima para el resumen de clima del piloto, en las condiciones descritas.</span></label>`;
+function rndHex(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function sid(t,k){return (await sha256(S.sec+"|"+t+"|"+k)).slice(0,40)}
+async function compartir(r,wk,mic){if(!S||!S.share||!window.PFB)return;try{const fac=(r.fac||[]).filter(f=>f!==FAC_PRIV);
+ await PFB.put("respuestas",await sid("r",r.f),{sem:wk,g:S.grupo,emo:r.emo,int:r.int||0,des:r.des||"",car:r.car||"",fac:fac,k:CODEH});
+ await PFB.put("participacion",await sid("p",wk),{sem:wk,g:S.grupo,k:CODEH});
+ if(mic)await PFB.put("pregunta",await sid("m",wk),{sem:wk,g:S.grupo,q:mic.q,a:mic.a,k:CODEH})}catch(e){console.warn(e);toast("No se ha podido enviar ahora. Tu registro sí está guardado en el móvil.")}}
+async function borrarRemoto(){if(!window.PFB||!S.sec)return true;try{const wks=new Set();for(const r of S.regs){await PFB.del("respuestas",await sid("r",r.f));wks.add(wkKey(pdate(r.f)))}Object.keys(S.micro||{}).forEach(w=>wks.add(w));for(const w of wks){await PFB.del("participacion",await sid("p",w));await PFB.del("pregunta",await sid("m",w))}return true}catch(e){console.warn(e);return false}}
+function viewConsent(){$("#nav").classList.add("hide");setHello(true);
+ $("#view").innerHTML=`<div class="card"><h2>Antes de seguir: tu consentimiento</h2><p class="note">Pulso pasa a la fase de piloto y empieza a compartir respuestas anónimas con el Consejo Local de Titularidad. Para seguir usándola tienes que aceptarlo.</p>${CONSENT_HTML}<button class="main" id="cok" disabled>Aceptar y seguir</button><button class="sec" style="width:100%;margin-top:8px" id="cno">No acepto: borrar mi cuenta de este móvil</button></div>`;
+ $("#okS").onchange=()=>{$("#cok").disabled=!$("#okS").checked};
+ $("#cok").onclick=()=>{S.consent={v:1,f:iso(new Date())};S.share=true;S.sec=S.sec||rndHex(32);save();viewApp()};
+ $("#cno").onclick=()=>{if($("#cno").dataset.c){store.del("pulso");S=null;alta={user:genUser(),q:[0,1,2],a:["","",""],g:null,code:"",codeOk:false};viewAlta(false)}else{$("#cno").dataset.c=1;$("#cno").textContent="Pulsa otra vez para confirmar"}}}
 let alta={user:genUser(),q:[0,1,2],a:["","",""],g:null,code:"",codeOk:false};
 async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function viewAlta(login){
  $("#nav").classList.add("hide");setHello(false);
  const v=$("#view");
- if(login){v.innerHTML=`<div class="card"><h2>Entrar</h2><label>Tu usuario<input id="lu" type="text" autocomplete="off"></label><div id="lq"></div><button class="main" id="lgo">Entrar</button><button class="sec" style="margin-top:8px" id="lback">Volver</button><p class="note">Sin correo ni cuenta de Google. Si pierdes usuario y respuestas, la cuenta no se puede recuperar. Este borrador solo guarda datos en este navegador.</p></div>`;
+ if(login){v.innerHTML=`<div class="card"><h2>Entrar</h2><label>Tu usuario<input id="lu" type="text" autocomplete="off"></label><div id="lq"></div><button class="main" id="lgo">Entrar</button><button class="sec" style="margin-top:8px" id="lback">Volver</button><p class="note">Sin correo ni cuenta de Google. Si pierdes usuario y respuestas, la cuenta no se puede recuperar. Tu historial solo está en el móvil donde creaste la cuenta. Este piloto solo guarda datos en este navegador.</p></div>`;
   $("#lback").onclick=()=>viewAlta(false);
   $("#lgo").onclick=async()=>{const prev=store.get("pulso");if(!prev||prev.user!==$("#lu").value.trim()){toast("Usuario no encontrado en este dispositivo (demo)");return}
    const hs=await Promise.all([0,1,2].map(i=>hash(norm($("#la"+i).value))));if(hs.join()!==prev.hash.join()){toast("Las respuestas no coinciden");return}S=prev;save();viewApp()};
   const sv=store.get("pulso");$("#lq").innerHTML=(sv?sv.q:[0,1,2]).map((q,i)=>`<label>${PREG[q]}<input id="la${i}" type="password" autocomplete="off"></label>`).join("");return}
  v.innerHTML=`<div class="card"><h2>Cuidarte también cuenta</h2>
  <p class="note">Una app voluntaria y anónima: registras cómo estás y ves tu propia evolución. Solo el Consejo Local de Titularidad ve un resumen del clima del profesorado y otro del PAS, y solo con 5 o más respuestas. Nadie ve datos de personas.</p>
- <div class="chips"><span class="chip">${ICO.check}Voluntaria</span><span class="chip">${ICO.check}Anónima</span><span class="chip">${ICO.check}Solo tú ves tus datos</span></div></div>
+ <div class="chips"><span class="chip">${ICO.check}Voluntaria</span><span class="chip">${ICO.check}Anónima</span><span class="chip">${ICO.check}Solo tú ves tu historial</span></div><p class="note" style="margin-top:10px"><b>Piloto:</b> tus respuestas se envían sueltas y sin tu usuario para el resumen del CLT.</p></div>
  <div class="card"><h2><span class="num">1</span>Código de centro</h2><label>Escribe el código que te ha dado el centro<input id="cc" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" value="${esc(alta.code)}"></label><p class="note" id="ccn">${alta.codeOk?"Código correcto.":"Lo reparte el coordinador en el claustro y en la reunión del PAS. Sirve para que solo pueda registrarse el personal del centro; no te identifica: es el mismo para todo el mundo."}</p></div>
  <div class="card"><h2><span class="num">2</span>Tu usuario</h2><label>Elige el usuario que quieras<input id="u" type="text" autocomplete="off" maxlength="24" value="${alta.user}"></label>
  <button class="sec" id="otro">Proponerme otro</button>
@@ -218,18 +241,19 @@ function viewAlta(login){
  <label><input type="radio" name="g" value="profesorado" ${alta.g==="profesorado"?"checked":""}> Profesorado</label>
  <label><input type="radio" name="g" value="pas" ${alta.g==="pas"?"checked":""}> PAS (personal de administración y servicios)</label>
  <p class="note">Solo sirve para calcular los dos resúmenes de clima. Nadie ve qué colectivo ha elegido cada usuario. Si haces trabajo mixto, elige el que más se acerque.</p></div>
- <div class="card"><h2><span class="num">5</span>Consentimiento</h2>
+ <div class="card"><h2><span class="num">5</span>Condiciones de uso</h2>
  <label><input type="checkbox" id="ok"> Entiendo que el uso es voluntario, que puedo dejarlo y borrar mis datos cuando quiera, y que ningún dato se usa en evaluaciones ni decisiones de personal.</label>
  <label><input type="checkbox" id="ok2"> Entiendo que, si pierdo el usuario y mis respuestas, no se puede recuperar la cuenta.</label></div>
+ <div class="card"><h2><span class="num">6</span>Consentimiento para el piloto</h2>${CONSENT_HTML}</div>
  <button class="main" id="crear" disabled>Crear mi cuenta</button>
  <button class="sec" style="width:100%;margin-top:8px" id="yatengo">Ya tengo cuenta</button>
- <p class="note" style="text-align:center">Borrador de pruebas: los datos se guardan solo en este navegador.</p>`;
- const chk=()=>{const u=$("#u").value.trim();$("#crear").disabled=!(alta.codeOk&&/^\S{3,24}$/.test(u)&&document.querySelector("input[name=g]:checked")&&$("#ok").checked&&$("#ok2").checked&&[0,1,2].every(i=>$("#a"+i).value.trim()&&true)&&new Set([0,1,2].map(i=>$("#q"+i).value)).size===3)};
+ <p class="note" style="text-align:center">Tu historial se guarda solo en este móvil.</p>`;
+ const chk=()=>{const u=$("#u").value.trim();$("#crear").disabled=!(alta.codeOk&&/^\S{3,24}$/.test(u)&&document.querySelector("input[name=g]:checked")&&$("#ok").checked&&$("#ok2").checked&&$("#okS").checked&&[0,1,2].every(i=>$("#a"+i).value.trim()&&true)&&new Set([0,1,2].map(i=>$("#q"+i).value)).size===3)};
  $("#otro").onclick=()=>{alta.user=genUser();$("#u").value=alta.user;chk()};
  $("#yatengo").onclick=()=>viewAlta(true);
  v.oninput=async e=>{if(e.target.id==="cc"){alta.code=e.target.value;const ok=(await sha256(alta.code.trim().toUpperCase()))===CODEH;alta.codeOk=ok;$("#ccn").textContent=ok?"Código correcto.":"Todavía no coincide con el código del centro.";$("#ccn").style.color=ok?"var(--accd)":"";chk();return}alta.user=$("#u").value.trim();const g=document.querySelector("input[name=g]:checked");alta.g=g?g.value:null;[0,1,2].forEach(i=>{alta.a[i]=$("#a"+i).value;alta.q[i]=+$("#q"+i).value});chk()};v.onchange=chk;
  $("#crear").onclick=async()=>{const hs=await Promise.all([0,1,2].map(i=>hash(norm($("#a"+i).value))));
-  S={user:$("#u").value.trim(),grupo:alta.g,hash:hs,q:alta.q.slice(),prefs:{rem:true,hora:"08:30",msg:"cada",des:true,car:true,fac:true,mic:true,mom:"auto"},regs:[]};save();viewApp();toast("Cuenta creada. Guarda tu usuario: <b style='display:inline;font-size:14px;opacity:1'>"+S.user+"</b>")}}
+  S={user:$("#u").value.trim(),grupo:alta.g,hash:hs,q:alta.q.slice(),consent:{v:1,f:iso(new Date())},share:true,sec:rndHex(32),prefs:{rem:true,hora:"08:30",msg:"cada",des:true,car:true,fac:true,mic:true,mom:"auto"},regs:[]};save();viewApp();toast("Cuenta creada. Guarda tu usuario: <b style='display:inline;font-size:14px;opacity:1'>"+S.user+"</b>")}}
 
 /* ---------- NUEVO EN LA REV.8 ---------- */
 const FAC=["alumnado","familias","reuniones","burocracia","compañeros","descanso","vida personal"];
@@ -288,7 +312,7 @@ function respirar(){const red=matchMedia("(prefers-reduced-motion: reduce)").mat
 
 /* ---------- APP ---------- */
 let tab="reg",sel={};
-function viewApp(){S.prefs=Object.assign({fac:true,mic:true,mom:"auto"},S.prefs);S.micro=S.micro||{};$("#nav").classList.remove("hide");$("#view").oninput=null;$("#view").onchange=null;go(tab)}
+function viewApp(){if(!S.consent){viewConsent();return}S.prefs=Object.assign({fac:true,mic:true,mom:"auto"},S.prefs);S.micro=S.micro||{};$("#nav").classList.remove("hide");$("#view").oninput=null;$("#view").onchange=null;go(tab)}
 document.addEventListener("click",e=>{const b=e.target.closest("nav button");if(b){go(b.dataset.t)}});
 function go(t){tab=t;$("#view").classList.remove("noanim");setHello(true);$("#view").oninput=null;$("#view").onchange=null;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({reg:vReg,esp:vEsp,aju:vAju})[t]();window.scrollTo(0,0)}
 function opts(id,arr,cur){return `<div class="grid3" id="${id}">${arr.map(a=>`<button type="button" class="opt ${cur===a[0]?"sel":""}" style="--c:${a[3]};--b:${a[4]}" data-v="${a[0]}" aria-pressed="${cur===a[0]}"><span class="e">${a[1]}</span>${a[0]}</button>`).join("")}</div>`}
@@ -314,7 +338,7 @@ function vReg(keep){
  $("#obs").oninput=e=>{sel.obs=e.target.value};
  $("#sv").onclick=()=>{const r={f:iso(hoy),d:d,emo:sel.emo,int:sel.int||null,des:sel.des||null,car:sel.car||null,fac:(sel.fac||[]).slice(0,2)};S.regs=S.regs.filter(x=>x.f!==r.f);S.regs.push(r);S.regs.sort((a,b)=>a.f.localeCompare(b.f));
   if(sel.mic!=null)S.micro[wk]={q:mi,a:sel.mic};S.notes=S.notes||[];const ot=(sel.obs||"").trim();if(ot){S.notes.push({f:r.f,t:ot})}
-  const m=msg(r,S.regs);save();sel={};$("#sv").textContent="Guardado";$("#sv").disabled=true;
+  const m=msg(r,S.regs);save();compartir(r,wk,sel.mic!=null?S.micro[wk]:null);sel={};$("#sv").textContent="Guardado";$("#sv").disabled=true;
   if(m){$("#resp").classList.remove("hide");$("#rt").textContent=m.t;if(m.breath){$("#br").classList.remove("hide");$("#br").onclick=respirar}$("#resp").scrollIntoView({behavior:"smooth",block:"center"})}else toast("Registro guardado")}}
 
 function hrows(rows,max){return rows.map(([l,v,txt,c])=>`<div class="hrow"><span>${l}</span><span class="tr"><i style="width:${Math.max(2,v/max*100)}%;background:${c||"var(--acc)"}"></i></span><b>${txt}</b></div>`).join("")}
@@ -362,12 +386,10 @@ function vEsp(){
  <label>Observación<textarea id="ot" maxlength="280" rows="3"></textarea></label>
  <button class="sec" id="oadd">Añadir observación</button>
  ${(S.notes||[]).map((n,i)=>[n,i]).sort((x,y)=>y[0].f.localeCompare(x[0].f)).map(([n,i])=>`<div class="row"><span>${n.f}</span><span>${esc(n.t)} <button class="sec" data-od="${i}">Borrar</button></span></div>`).join("")||`<p class="note">Todavía no has añadido ninguna.</p>`}</div>
-<div class="card"><h2>Lo que hemos cambiado gracias a vosotros</h2><p class="note">Lo que el centro ha hecho con los resultados del conjunto. <b>Ejemplos inventados.</b></p><div class="row"><span>Noviembre</span><span>Los claustros de evaluación pasan a 60 minutos como máximo.</span></div><div class="row"><span>Octubre</span><span>Se suprime el informe semanal de tutoría; basta con el mensual.</span></div></div>
- <button class="sec" style="width:100%" id="demo">Cargar datos de ejemplo (solo para probar)</button>`;
+<div class="card"><h2>Lo que hemos cambiado gracias a vosotros</h2><p class="note">Todavía no hay cambios publicados. Cuando el CLT tome medidas a partir de los resultados del conjunto, aparecerán aquí.</p></div>`;
  $("#view").innerHTML=h;
  $("#oadd").onclick=()=>{const t=$("#ot").value.trim(),f=$("#of").value;if(!t||!f){toast("Elige un día y escribe algo");return}S.notes=S.notes||[];S.notes.push({f,t});save();vEsp()};
- document.querySelectorAll("[data-od]").forEach(b=>b.onclick=()=>{S.notes.splice(+b.dataset.od,1);save();vEsp()});
- $("#demo").onclick=demo}
+ document.querySelectorAll("[data-od]").forEach(b=>b.onclick=()=>{S.notes.splice(+b.dataset.od,1);save();vEsp()}) }
 
 function demo(){const t=new Date(),out=[],mic={};let k=0;
  for(let back=55;back>=0;back--){const d=new Date(t);d.setDate(t.getDate()-back);const w=d.getDay();if(![1,3,5].includes(w))continue;k++;
@@ -395,23 +417,48 @@ function vAju(){
  <div class="card"><h2>Avisos en el móvil</h2>
  <p class="note" id="nst"></p>
  <button class="sec" id="nact">Activar avisos</button> <button class="sec" id="test">Probar un aviso</button>
- <p class="note">El texto del aviso es neutro («¿Cómo va el día?») para que no revele nada en la pantalla de bloqueo. En este borrador el aviso se prueba a mano; los avisos programados llegarán con la versión conectada, tras la validación del DPD.</p></div>
+ <p class="note">El texto del aviso es neutro («¿Cómo va el día?») para que no revele nada en la pantalla de bloqueo. En el piloto aún no hay avisos programados: si quieres un recordatorio, pon una alarma en el móvil los lunes, miércoles y viernes.</p></div>
  <div class="card"><h2>Instalar en el móvil</h2>
  <p class="note"><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».<br><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio». Es necesario para recibir avisos en iPhone.</p>
  <button class="sec hide" id="inst">Instalar ahora</button></div>
- <div class="card"><h2>Mis datos</h2><button class="sec" id="exp">Copiar mis datos (JSON)</button> <button class="sec danger" id="del">Borrar todo y salir</button></div>
- <div class="card" style="border-style:dashed"><h2>Solo para probar el borrador</h2><label>Momento del curso<select id="mom">${[["auto","Según el calendario (de ejemplo)"],["eval","Semana de evaluaciones"],["fin","Final de trimestre"],["vuelta","Vuelta de vacaciones"],["inicio","Inicio de curso"],["ninguno","Semana normal"]].map(([v,t])=>`<option value="${v}" ${p.mom===v?"selected":""}>${t}</option>`).join("")}</select></label><p class="note">Cambia los mensajes de ánimo y la etiqueta del registro. En la versión real el centro carga su calendario.</p></div>`;
- const up=()=>{p.rem=$("#rem").checked;p.hora=$("#hora").value;p.msg=$("#msg").value;p.des=$("#des").checked;p.car=$("#car").checked;p.fac=$("#fac").checked;p.mic=$("#mic").checked;p.mom=$("#mom").value;save()};
+ <div class="card"><h2>Tu consentimiento</h2><p class="note" id="cst">${S.share?`Diste tu consentimiento el ${S.consent.f}. Tus respuestas se comparten de forma anónima para el resumen del CLT.`:`Retiraste tu consentimiento. Tu historial sigue en tu móvil, pero ya no se envía nada.`}</p>${S.share?`<button class="sec danger" id="ret">Retirar el consentimiento y borrar lo enviado</button>`:`<button class="sec" id="rea">Volver a compartir</button>`}</div>
+ <div class="card"><h2>Mis datos</h2><button class="sec" id="exp">Copiar mis datos (JSON)</button> <button class="sec danger" id="del">Borrar todo y salir</button></div>`;
+ const up=()=>{p.rem=$("#rem").checked;p.hora=$("#hora").value;p.msg=$("#msg").value;p.des=$("#des").checked;p.car=$("#car").checked;p.fac=$("#fac").checked;p.mic=$("#mic").checked;save()};
  $("#view").oninput=up;$("#view").onchange=up;
  const nst=()=>{const n="Notification" in window?Notification.permission:"nosoporte";$("#nst").textContent=n==="granted"?"Avisos activados en este dispositivo.":n==="denied"?"Has bloqueado los avisos en el navegador. Puedes cambiarlo en los ajustes del navegador.":n==="nosoporte"?"Este navegador no admite avisos. En iPhone, instala primero la app en la pantalla de inicio.":"Los avisos están desactivados. Activa el permiso para recibirlos."};nst();
  $("#nact").onclick=()=>{if(!("Notification" in window)){toast("Este navegador no admite avisos");return}Notification.requestPermission().then(nst).catch(nst)};
  if(window._ip)$("#inst").classList.remove("hide");$("#inst").onclick=()=>{window._ip.prompt();window._ip=null;$("#inst").classList.add("hide")};
  $("#test").onclick=()=>{const t="¿Cómo va el día? Tómate un minuto para tu registro.";try{if("Notification" in window&&Notification.permission==="granted"){new Notification("Pulso",{body:t,icon:document.querySelector("link[rel=icon]").href});return}}catch(e){}toast(t)};
+ const ret=$("#ret");if(ret)ret.onclick=async()=>{if(!ret.dataset.c){ret.dataset.c=1;ret.textContent="Pulsa otra vez para confirmar";return}ret.disabled=true;ret.textContent="Borrando…";const ok=await borrarRemoto();S.share=false;S.consent.ret=iso(new Date());save();toast(ok?"Consentimiento retirado y datos enviados borrados":"Consentimiento retirado. No se pudo borrar todo ahora: vuelve a intentarlo con conexión");vAju()};
+ const rea=$("#rea");if(rea)rea.onclick=()=>{S.consent=null;S.share=false;save();viewConsent()};
  $("#exp").onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>toast("Datos copiados")).catch(()=>toast("No se pudo copiar en este entorno"))};
- $("#del").onclick=()=>{if($("#del").dataset.c){store.del("pulso");S=null;alta={user:genUser(),q:[0,1,2],a:["","",""],g:null};viewAlta(false)}else{$("#del").dataset.c=1;$("#del").textContent="Pulsa otra vez para confirmar"}}}
+ $("#del").onclick=async()=>{if($("#del").dataset.c){await borrarRemoto();store.del("pulso");S=null;alta={user:genUser(),q:[0,1,2],a:["","",""],g:null};viewAlta(false)}else{$("#del").dataset.c=1;$("#del").textContent="Pulsa otra vez para confirmar"}}}
 
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._ip=e;const b=$("#inst");if(b)b.classList.remove("hide")});
 if(S&&S.user)viewApp();else viewAlta(false);
+</script>
+<script type="module">
+/* ===== CONFIGURACIÓN DE FIREBASE: pega aquí la de tu proyecto (Configuración del proyecto → Tus apps → SDK). ===== */
+const FB_CONFIG = {
+  apiKey: "AIzaSyDKcn5-GcsMiC6cYw7EoJ1SZ7o0pklQR_4",
+  authDomain: "pulso-calasancio.firebaseapp.com",
+  projectId: "pulso-calasancio",
+  storageBucket: "pulso-calasancio.firebasestorage.app",
+  messagingSenderId: "559888247073",
+  appId: "1:559888247073:web:c7d0efdd04c1c58bb5b660"
+};
+if (FB_CONFIG) {
+  const V = "10.14.1", B = "https://www.gstatic.com/firebasejs/" + V + "/";
+  const { initializeApp } = await import(B + "firebase-app.js");
+  const { getAuth, signInAnonymously } = await import(B + "firebase-auth.js");
+  const { getFirestore, doc, setDoc, deleteDoc } = await import(B + "firebase-firestore.js");
+  const app = initializeApp(FB_CONFIG), auth = getAuth(app), db = getFirestore(app);
+  const ready = signInAnonymously(auth).catch(e => console.warn("Auth", e));
+  window.PFB = {
+    async put(c, id, d) { await ready; return setDoc(doc(db, c, id), d); },
+    async del(c, id) { await ready; return deleteDoc(doc(db, c, id)); }
+  };
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+rules_version = '2';
+// Pulso · reglas de Firestore (piloto). Pegar en Firebase → Firestore Database → Reglas → Publicar.
+// Correos del CLT que pueden leer el panel (en minúsculas).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esCLT() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'natxotorrijos@calasanciozgz.org',
+          'carolortin@calasanciozgz.org',
+          'amparoblascco@calasanciozgz.org',
+          'susanabarron@calasanciozgz.org'
+        ];
+    }
+    function base(d) {
+      return request.auth != null
+        && d.k == '1687e7cde01d529fd83a695a751dc6c27853ed2f541d5b62abbfb3d7a07a03ee'
+        && d.sem is string && d.sem.size() == 10
+        && d.g in ['profesorado', 'pas'];
+    }
+
+    // Respuestas sueltas: sin usuario, sin día exacto, sin texto libre.
+    match /respuestas/{id} {
+      allow read: if esCLT();
+      allow create, update: if base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['sem','g','emo','int','des','car','fac','k'])
+        && request.resource.data.emo in ['contento','tranquilo','cansado','agobiado','triste','enfadado']
+        && request.resource.data['int'] in [0, 1, 2]
+        && request.resource.data.des in ['', 'bien', 'regular', 'mal']
+        && request.resource.data.car in ['', 'llevadera', 'justa', 'desbordante']
+        && request.resource.data.fac is list && request.resource.data.fac.size() <= 2
+        && request.resource.data.fac.hasOnly(['alumnado','familias','reuniones','burocracia','compañeros','descanso']);
+      allow delete: if request.auth != null;
+    }
+
+    // Una marca por persona y semana, para contar participación (nunca quién).
+    match /participacion/{id} {
+      allow read: if esCLT();
+      allow create, update: if base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['sem','g','k']);
+      allow delete: if request.auth != null;
+    }
+
+    // Pregunta de la semana.
+    match /pregunta/{id} {
+      allow read: if esCLT();
+      allow create, update: if base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['sem','g','q','a','k'])
+        && request.resource.data.q in [0, 1, 2, 3]
+        && request.resource.data.a in [0, 1, 2];
+      allow delete: if request.auth != null;
+    }
+
+    // Todo lo demás, cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
