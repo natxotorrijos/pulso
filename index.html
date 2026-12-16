@@ -107,6 +107,27 @@ nav button.on .i{background:var(--acc2)}
 .consent{background:#F4F8F6;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
 details.info summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}details.info summary::-webkit-details-marker{display:none}details.info summary::after{content:"+";font:700 22px var(--fh);color:var(--accd)}details.info[open] summary::after{content:"–"}
 .consent ul{padding-left:18px;margin:6px 0 0}.consent li{margin:5px 0}
+.hbtn{position:relative;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font:700 20px var(--fh);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.hbtn:focus-visible,.sheet button:focus-visible,.tour button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet .in{max-width:520px;margin:0 auto;padding:0 16px 40px}
+.sheet .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:var(--bg)}
+.sheet .top h2{margin:0;font:700 22px var(--fh)}
+.xbtn{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 14px;color:var(--ink)}
+.faq details{border-top:1px solid var(--line)}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 0;font-weight:600;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font:700 20px var(--fh);color:var(--accd);flex:none}.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--mut)}
+.tour{position:fixed;inset:0;z-index:40;background:rgba(14,40,34,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.tour .box{background:#fff;border-radius:22px;max-width:420px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tour .ill{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#15594A,#2F9A80);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tour .ill svg{width:34px;height:34px}
+.tour h3{margin:0 0 8px;font:700 21px/1.2 var(--fh);color:var(--ink)}
+.tour p,.tour li{font-size:15px;line-height:1.5;color:var(--ink)}.tour ul{padding-left:18px;margin:6px 0 0}
+.tour .dots{display:flex;gap:6px;justify-content:center;margin:16px 0 12px}.tour .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tour .dots i.on{background:var(--acc);width:20px;border-radius:4px}
+.tour .bt{display:flex;gap:8px}.tour .bt button{flex:1;min-height:46px;border-radius:14px;font:600 15px Inter,sans-serif;cursor:pointer}
+.tour .prev{border:1.5px solid var(--line);background:#fff;color:var(--ink)}.tour .next{border:0;background:var(--acc);color:#fff}
+.tour .skip{display:block;margin:10px auto 0;background:none;border:0;color:var(--mut);font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px;text-decoration:underline}
 .seg{display:flex;gap:8px;margin-top:12px}
 .seg button{flex:1;min-height:44px;border-radius:14px;border:2px solid var(--line);background:#F8FBFA;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
 .seg button.on{border-color:var(--c,var(--acc));background:var(--b,var(--acc2))}
@@ -144,7 +165,7 @@ details.info summary{cursor:pointer;list-style:none;display:flex;align-items:cen
   <div class="toast" id="toast"></div>
   <header id="hero"><div class="tint" id="tint"></div>
     <svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 26h110l14-18 22 36 18-30 12 12h224"/></svg>
-    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Bienestar emocional · Colegio Calasancio</p></div></div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg></span><div><h1>Pulso</h1><p>Bienestar emocional · Colegio Calasancio</p></div><button class="hbtn" id="hbtn" type="button" aria-label="Ayuda y primeros pasos" title="Ayuda">?</button></div>
     <div class="hello" id="hello"></div></header>
   <main id="view"></main>
   <nav id="nav" class="hide">
@@ -440,7 +461,54 @@ function vAju(){
  $("#del").onclick=async()=>{if($("#del").dataset.c){await borrarRemoto();store.del("pulso");S=null;alta={user:genUser(),q:[0,1,2],a:["","",""],g:null};viewAlta(false)}else{$("#del").dataset.c=1;$("#del").textContent="Pulsa otra vez para confirmar"}}}
 
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._ip=e;const b=$("#inst");if(b)b.classList.remove("hide")});
+
+/* ---------- AYUDA Y PRIMEROS PASOS ---------- */
+const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const TOUR=[
+ {i:SVG('<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>'),t:"Bienvenida a Pulso",h:`<p>Una app para cuidar tu bienestar emocional en <b>un minuto</b>, tres días a la semana: <b>lunes, miércoles y viernes</b>.</p><p>Es voluntaria y anónima. Lo primero que te devuelve es para ti: tus propios patrones.</p>`},
+ {i:SVG('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),t:"Registra cómo estás",h:`<ul><li><b>Elige una emoción.</b> Es lo único obligatorio.</li><li>Si quieres, añade si es <b>un poco</b> o <b>mucho</b>, cómo has descansado y cómo llevas la carga de trabajo.</li><li>Marca hasta dos cosas que hayan <b>influido</b> y responde la <b>pregunta de la semana</b>.</li></ul><p>Al guardar recibirás un mensaje de ánimo.</p>`},
+ {i:SVG('<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/>'),t:"Mira tus patrones",h:`<p>En <b>Mi espacio</b> verás tu tendencia, tu semana tipo y qué te pesa más o te ayuda. Aparecen a partir de <b>tres registros</b>.</p><p>También puedes añadir <b>observaciones</b> privadas a cualquier día.</p>`},
+ {i:SVG('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),t:"Tu privacidad",h:`<ul><li>Tu historial y tus notas se quedan <b>solo en tu móvil</b>.</li><li>Al servidor solo llegan respuestas sueltas, <b>sin tu usuario</b> ni el día exacto.</li><li>Solo el Consejo Local de Titularidad ve el <b>conjunto</b>, y con al menos 5 respuestas. Ni la dirección.</li></ul>`},
+ {i:SVG('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),t:"Antes de empezar",h:`<ul><li><b>Guarda tu usuario y tus respuestas de seguridad.</b> Si los pierdes, la cuenta no se puede recuperar.</li><li><b>Instálala:</b> en Android, menú ⋮ → «Instalar aplicación»; en iPhone, Compartir → «Añadir a pantalla de inicio».</li><li>Tienes la <b>ayuda</b> siempre en el botón <b>?</b> de arriba.</li></ul>`}];
+function showTour(done){const o=document.createElement("div");o.className="tour";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Primeros pasos");document.body.appendChild(o);let i=0;
+ const end=()=>{store.set("pulso-tour",1);o.remove();document.removeEventListener("keydown",kd);if(done)done()};
+ const kd=e=>{if(e.key==="Escape")end()};document.addEventListener("keydown",kd);
+ const r=()=>{const s=TOUR[i],last=i===TOUR.length-1;o.innerHTML=`<div class="box"><div class="ill">${s.i}</div><h3>${s.t}</h3>${s.h}<div class="dots" aria-hidden="true">${TOUR.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><div class="bt">${i?`<button class="prev" type="button">Anterior</button>`:""}<button class="next" type="button">${last?"Empezar":"Siguiente"}</button></div>${last?"":`<button class="skip" type="button">Saltar los primeros pasos</button>`}<p class="note" style="text-align:center;margin:6px 0 0">Paso ${i+1} de ${TOUR.length}</p></div>`;
+  const p=o.querySelector(".prev");if(p)p.onclick=()=>{i--;r()};o.querySelector(".next").onclick=()=>{if(last)end();else{i++;r()}};const k=o.querySelector(".skip");if(k)k.onclick=end;o.querySelector(".next").focus()};
+ r()}
+const FAQ=[
+ ["Registro y uso",[
+  ["¿Cuándo tengo que registrar?","El registro común es el lunes, el miércoles y el viernes, para que los resúmenes sean comparables. Puedes registrar cualquier otro día. Si registras dos veces el mismo día, se guarda el último."],
+  ["¿Qué es obligatorio?","Solo la emoción. La intensidad, el descanso, la carga de trabajo, lo que ha influido, la pregunta de la semana y las observaciones son opcionales. Puedes quitar el descanso, la carga, los factores o la pregunta en Ajustes → «Qué quiero registrar»."],
+  ["¿Qué es «Un poco» o «Mucho»?","Es la intensidad de la emoción. No es lo mismo un cansancio leve que uno fuerte, y así tus patrones y los mensajes se ajustan mejor."],
+  ["¿Qué es «¿Qué ha influido hoy?»","Hasta dos cosas que hayan marcado tu día, para bien o para mal. «Vida personal» solo la ves tú: nunca sale de tu móvil."],
+  ["¿Qué es la pregunta de la semana?","Una pregunta breve que cambia cada semana: desconexión, apoyo del equipo, sentido del trabajo y tiempo para ti. Se responde una vez por semana y puedes cambiar la respuesta."],
+  ["¿Por qué no veo mis gráficas?","Aparecen a partir de tres registros. Algunas necesitan algo más, por ejemplo comparar lunes y viernes necesita al menos dos de cada."],
+  ["¿Puedo borrar una observación?","Sí, en Mi espacio → «Mis observaciones», con el botón «Borrar» de cada una."]]],
+ ["Privacidad",[
+  ["¿Quién ve lo que registro?","Tu historial, tus patrones y tus observaciones están solo en tu móvil. Al servidor solo llegan respuestas sueltas, sin tu usuario ni el día exacto. Solo el Consejo Local de Titularidad ve el resumen del conjunto, por semanas y con al menos 5 respuestas. Ni la dirección ni el resto del personal lo ven."],
+  ["¿Saben quién soy?","No. No hay correo ni cuenta de Google y tu usuario no lleva tu nombre. Las respuestas que llegan al servidor no se pueden unir entre sí ni con tu usuario."],
+  ["¿Por qué me pidieron consentimiento?","Porque cómo te sientes puede considerarse un dato de salud, que la ley protege de forma especial, aunque no haya ningún diagnóstico."],
+  ["¿Cómo dejo de compartir mis respuestas?","En Ajustes → «Retirar el consentimiento y borrar lo enviado». Se borra lo que hayas enviado y tu historial sigue en tu móvil. Puedes volver a compartir cuando quieras."],
+  ["¿Cuánto tiempo se guardan los datos?","Como máximo hasta el final del curso 2026-27. Después se borra todo."]]],
+ ["Cuenta y móvil",[
+  ["El código de centro no funciona","Escríbelo tal como te lo dieron; da igual mayúsculas o minúsculas. Si sigue sin funcionar, puede que haya cambiado: pide el actual al coordinador."],
+  ["He olvidado mi usuario o mis respuestas de seguridad","No hay forma de recuperarlos, porque Pulso no sabe quién eres. Si ya no puedes entrar, crea una cuenta nueva."],
+  ["¿Qué pasa si cambio de móvil o borro los datos del navegador?","Tu historial se guarda en el navegador de este móvil, así que se perdería. De momento no se puede pasar a otro móvil. En Ajustes → «Copiar mis datos» puedes guardar una copia."],
+  ["¿Cómo la instalo en el móvil?","Android (Chrome): menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio». iPhone (Safari): botón Compartir → «Añadir a pantalla de inicio»."],
+  ["¿Por qué no me llegan avisos?","Todavía no hay avisos programados. Si quieres un recordatorio, pon una alarma en el móvil los lunes, miércoles y viernes."],
+  ["Me ha salido «No se ha podido enviar ahora»","Suele ser falta de conexión. Tu registro sí queda guardado en tu móvil y en tus patrones; solo puede faltar en el resumen del conjunto de esa semana."]]]];
+function showHelp(){if($("#help"))return;const o=document.createElement("div");o.className="sheet";o.id="help";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Ayuda");
+ o.innerHTML=`<div class="in"><div class="top"><h2>Ayuda</h2><button class="xbtn" id="hx" type="button">Cerrar</button></div>
+ <div class="card"><h2>Primeros pasos</h2><p class="note">Un recorrido de un minuto por lo básico de Pulso.</p><button class="sec" id="htour" type="button">Ver los primeros pasos</button></div>
+ ${FAQ.map(([t,qs])=>`<div class="card faq"><h2>${t}</h2>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`).join("")}
+ <div class="card"><h2>¿No encuentras la respuesta?</h2><p class="note">Pregunta a Natxo (Ignacio Torrijos Soria), coordinador y responsable de Pulso. Si le escribes, sabrá quién eres por tu mensaje, pero eso no le da acceso a tus datos de Pulso.</p></div></div>`;
+ document.body.appendChild(o);document.body.style.overflow="hidden";
+ const close=()=>{o.remove();document.body.style.overflow="";document.removeEventListener("keydown",kd);$("#hbtn").focus()};const kd=e=>{if(e.key==="Escape"&&!document.querySelector(".tour"))close()};document.addEventListener("keydown",kd);
+ o.querySelector("#hx").onclick=close;o.querySelector("#htour").onclick=()=>showTour();o.querySelector("#hx").focus()}
+$("#hbtn").onclick=showHelp;
 if(S&&S.user)viewApp();else viewAlta(false);
+if(!store.get("pulso-tour"))showTour();
 </script>
 <script type="module">
 /* ===== CONFIGURACIÓN DE FIREBASE: pega aquí la de tu proyecto (Configuración del proyecto → Tus apps → SDK). ===== */
